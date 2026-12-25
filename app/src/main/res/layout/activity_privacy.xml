@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tv_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ImageButton
+            android:id="@+id/btn_privacy_back"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:background="@drawable/bg_pill_subtle"
+            android:contentDescription="Back"
+            android:padding="10dp"
+            android:src="@drawable/ic_back"
+            app:tint="@color/tv_text_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:text="Privacy &amp; Offline Guarantee"
+            android:textColor="@color/tv_text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="@string/privacy_offline_badge"
+            android:textColor="@color/tv_accent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_permission_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_pill_subtle"
+            android:lineSpacingExtra="6dp"
+            android:padding="16dp"
+            android:textColor="@color/tv_text_primary"
+            android:textSize="13sp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:lineSpacingExtra="5dp"
+            android:text="No accounts. No Firebase. No Supabase. No cloud servers. No analytics SDKs. No advertising. TrailVault removes INTERNET and ACCESS_NETWORK_STATE permissions at manifest merge time.\n\nAll GPS routes, stops, bookmarks, notes, and settings live solely inside the local SQLite database on this device. Note: Local database encryption via SQLCipher/Keystore is not enabled in v1.0.0 — your device lock screen protects app-private storage.\n\nYou own your data completely and can export GPX, KML, CSV, JSON, PDF, or full ZIP backups at any time."
+            android:textColor="@color/tv_text_secondary"
+            android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_open_app_settings"
+            style="@style/Widget.TrailVault.PillButton"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:text="Open System App Permissions" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

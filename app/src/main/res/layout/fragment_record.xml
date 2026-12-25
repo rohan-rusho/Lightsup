@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tv_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Top status pills -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_pill_subtle"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp">
+
+                <View
+                    android:id="@+id/dot_record_state"
+                    android:layout_width="9dp"
+                    android:layout_height="9dp"
+                    android:background="@drawable/bg_pill_accent" />
+
+                <TextView
+                    android:id="@+id/tv_record_state"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/state_idle"
+                    android:textColor="@color/tv_text_primary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tv_record_accuracy"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:background="@drawable/bg_pill_subtle"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:text="±— m"
+                android:textColor="@color/tv_text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tv_record_signal"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_pill_subtle"
+                android:gravity="center"
+                android:paddingHorizontal="12dp"
+                android:text="Searching"
+                android:textColor="@color/tv_accent"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Journey type selector when IDLE -->
+        <HorizontalScrollView
+            android:id="@+id/scroll_type_picker"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:scrollbars="none">
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chip_group_record_type"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true" />
+        </HorizontalScrollView>
+
+        <!-- Offline route visualization card -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="230dp"
+            android:layout_marginTop="12dp"
+            app:cardCornerRadius="@dimen/tv_radius_xl"
+            app:strokeColor="@color/tv_stroke"
+            app:strokeWidth="1dp">
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <com.rohanrusho.trailvault.ui.view.RouteMapView
+                    android:id="@+id/live_route_map"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+                <ImageButton
+                    android:id="@+id/btn_live_recenter"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_pill_subtle"
+                    android:contentDescription="Recenter"
+                    android:padding="8dp"
+                    android:src="@drawable/ic_gps"
+                    app:tint="@color/tv_text_on_hero" />
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Speed + Compass Dial split row (matching reference aesthetic) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.TrailVault.Card"
+                android:layout_width="0dp"
+                android:layout_height="156dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1.15">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CURRENT SPEED"
+                        android:textColor="@color/tv_text_secondary"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.08" />
+                    <TextView
+                        android:id="@+id/tv_live_speed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="0.0"
+                        android:textColor="@color/tv_text_primary"
+                        android:textSize="44sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tv_live_speed_unit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="km/h"
+                        android:textColor="@color/tv_accent"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/tv_live_provider"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Provider: —"
+                        android:textColor="@color/tv_text_muted"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.TrailVault.Card"
+                android:layout_width="0dp"
+                android:layout_height="156dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1">
+                <com.rohanrusho.trailvault.ui.view.CompassView
+                    android:id="@+id/live_compass"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="10dp" />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Primary metric tiles -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="horizontal">
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.TrailVault.Card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DISTANCE" android:textColor="@color/tv_text_secondary" android:textSize="10sp" />
+                    <TextView android:id="@+id/tv_live_distance" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="0.00 km" android:textColor="@color/tv_text_primary" android:textSize="20sp" android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.TrailVault.Card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1">
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="12dp">
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DURATION" android:textColor="@color/tv_text_secondary" android:textSize="10sp" />
+                    <TextView android:id="@+id/tv_live_duration" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="00:00" android:textColor="@color/tv_text_primary" android:textSize="20sp" android:textStyle="bold" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <!-- Secondary telemetry grid -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="8dp" android:background="@drawable/bg_pill_subtle" android:gravity="center" android:layout_marginEnd="4dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AVG" android:textColor="@color/tv_text_muted" android:textSize="10sp" />
+                <TextView android:id="@+id/tv_live_avg" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.0" android:textColor="@color/tv_text_primary" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="8dp" android:background="@drawable/bg_pill_subtle" android:gravity="center" android:layout_marginHorizontal="4dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MAX" android:textColor="@color/tv_text_muted" android:textSize="10sp" />
+                <TextView android:id="@+id/tv_live_max" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.0" android:textColor="@color/tv_text_primary" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="8dp" android:background="@drawable/bg_pill_subtle" android:gravity="center" android:layout_marginHorizontal="4dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ALT" android:textColor="@color/tv_text_muted" android:textSize="10sp" />
+                <TextView android:id="@+id/tv_live_alt" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="—" android:textColor="@color/tv_text_primary" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:padding="8dp" android:background="@drawable/bg_pill_subtle" android:gravity="center" android:layout_marginStart="4dp">
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CLIMB" android:textColor="@color/tv_text_muted" android:textSize="10sp" />
+                <TextView android:id="@+id/tv_live_ascent" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0 m" android:textColor="@color/tv_text_primary" android:textSize="13sp" android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_live_meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Descent: 0 m · Points: 0 · Stops: 0 · Bookmarks: 0"
+            android:textColor="@color/tv_text_muted"
+            android:textSize="11sp" />
+
+        <!-- Controls -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_record_start"
+            style="@style/Widget.TrailVault.PillButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:text="Start Recording"
+            app:icon="@drawable/ic_play"
+            app:iconTint="@color/tv_on_accent" />
+
+        <LinearLayout
+            android:id="@+id/layout_active_controls"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_record_pause_resume"
+                    style="@style/Widget.TrailVault.PillButton"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="@string/action_pause"
+                    app:icon="@drawable/ic_pause"
+                    app:iconTint="@color/tv_on_accent" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_record_stop"
+                    style="@style/Widget.TrailVault.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="52dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="@string/action_stop"
+                    app:backgroundTint="@color/tv_danger"
+                    android:textColor="#FFFFFF"
+                    app:icon="@drawable/ic_stop"
+                    app:iconTint="#FFFFFF" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_record_bookmark"
+                    style="@style/Widget.TrailVault.OutlineButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="@string/action_bookmark"
+                    app:icon="@drawable/ic_bookmark"
+                    app:iconTint="@color/tv_accent" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_record_discard"
+                    style="@style/Widget.TrailVault.OutlineButton"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="@string/action_discard"
+                    android:textColor="@color/tv_danger" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

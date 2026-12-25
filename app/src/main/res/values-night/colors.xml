@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="tv_primary">#B8D98A</color>
+    <color name="tv_on_primary">#101812</color>
+    <color name="tv_primary_container">#244434</color>
+    <color name="tv_on_primary_container">#DDEFC8</color>
+
+    <color name="tv_secondary">#4A9B78</color>
+    <color name="tv_on_secondary">#0C1611</color>
+
+    <color name="tv_accent">#B8D98A</color>
+    <color name="tv_on_accent">#101812</color>
+
+    <!-- Surfaces (Dark Charcoal-Forest matching reference aesthetic) -->
+    <color name="tv_bg">#101713</color>
+    <color name="tv_surface">#1A241E</color>
+    <color name="tv_surface_elevated">#223027</color>
+    <color name="tv_surface_card">#1A241E</color>
+    <color name="tv_surface_hero">#1D2A22</color>
+    <color name="tv_nav_bg">#18221C</color>
+    <color name="tv_nav_active_pill">#B8D98A</color>
+    <color name="tv_nav_active_text">#101812</color>
+    <color name="tv_nav_inactive">#8EA195</color>
+    <color name="tv_stroke">#2C3C32</color>
+    <color name="tv_divider">#25342B</color>
+
+    <!-- Text -->
+    <color name="tv_text_primary">#F2F6F1</color>
+    <color name="tv_text_secondary">#A3B5A8</color>
+    <color name="tv_text_muted">#738679</color>
+    <color name="tv_text_on_hero">#F4F7F3</color>
+    <color name="tv_text_on_hero_muted">#AEC0B3</color>
+
+    <!-- Map / Charts -->
+    <color name="tv_map_bg">#0E1612</color>
+    <color name="tv_map_grid">#1E2E24</color>
+    <color name="tv_map_contour">#18261D</color>
+    <color name="tv_route_line">#B8D98A</color>
+    <color name="tv_route_glow">#4DB8D98A</color>
+    <color name="tv_marker_start">#4ADE80</color>
+    <color name="tv_marker_end">#FB923C</color>
+    <color name="tv_marker_stop">#FACC15</color>
+    <color name="tv_marker_bookmark">#60A5FA</color>
+    <color name="tv_chart_secondary">#4A9B78</color>
+    <color name="tv_chart_tertiary">#3A6650</color>
+
+    <!-- Status -->
+    <color name="tv_success">#4ADE80</color>
+    <color name="tv_warning">#FBBF24</color>
+    <color name="tv_danger">#F87171</color>
+    <color name="tv_danger_bg">#3A1E1E</color>
+    <color name="tv_recording_dot">#EF4444</color>
+    <color name="tv_paused_dot">#F59E0B</color>
+
+    <color name="ic_launcher_bg">#121D16</color>
+</resources>

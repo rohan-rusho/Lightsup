@@ -1,0 +1,30 @@
+# Gradle
+.gradle/
+build/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Local environment
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Keystores & secrets
+*.jks
+*.keystore
+signing.properties
+
+# Android Studio / Native
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# Logs
+*.log

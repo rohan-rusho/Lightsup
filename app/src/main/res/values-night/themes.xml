@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TrailVault" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/tv_primary</item>
+        <item name="colorOnPrimary">@color/tv_on_primary</item>
+        <item name="colorPrimaryContainer">@color/tv_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/tv_on_primary_container</item>
+        <item name="colorSecondary">@color/tv_secondary</item>
+        <item name="colorOnSecondary">@color/tv_on_secondary</item>
+        <item name="colorTertiary">@color/tv_accent</item>
+        <item name="android:colorBackground">@color/tv_bg</item>
+        <item name="colorSurface">@color/tv_surface</item>
+        <item name="colorSurfaceVariant">@color/tv_surface_elevated</item>
+        <item name="colorOutline">@color/tv_stroke</item>
+        <item name="android:windowBackground">@color/tv_bg</item>
+        <item name="android:statusBarColor">@color/tv_bg</item>
+        <item name="android:navigationBarColor">@color/tv_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="materialCardViewStyle">@style/Widget.TrailVault.Card</item>
+    </style>
+</resources>

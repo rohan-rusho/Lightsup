@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TrailVault</string>
+    <string name="app_tagline">Your journeys. Your data. Your device.</string>
+    <string name="app_subtitle">Offline Journey Recorder</string>
+
+    <!-- Nav -->
+    <string name="nav_home">Home</string>
+    <string name="nav_journeys">Journeys</string>
+    <string name="nav_record">Record</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="action_start_journey">Start your journey</string>
+    <string name="action_resume_recording">Resume recording</string>
+    <string name="action_open_live">Open live view</string>
+    <string name="recent_journeys">Recent journeys</string>
+    <string name="quick_actions">Quick actions</string>
+    <string name="empty_journeys_title">No journeys yet</string>
+    <string name="empty_journeys_body">Record your first offline GPS journey. Everything stays privately on your device.</string>
+
+    <!-- Recording -->
+    <string name="state_idle">Ready</string>
+    <string name="state_recording">Recording</string>
+    <string name="state_paused">Paused</string>
+    <string name="action_pause">Pause</string>
+    <string name="action_resume">Resume</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_discard">Discard</string>
+    <string name="action_bookmark">Bookmark</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+
+    <string name="stop_confirm_title">Finish this journey?</string>
+    <string name="stop_confirm_body">Your recorded GPS route, stops, and bookmarks will be saved locally to TrailVault.</string>
+    <string name="discard_confirm_title">Discard journey?</string>
+    <string name="discard_confirm_body">This permanently removes the current recording and all its GPS points from your device.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_tracking">Active Journey Recording</string>
+    <string name="notif_channel_tracking_desc">Shows live distance, duration, and speed while recording a GPS journey.</string>
+    <string name="notif_recording_title">TrailVault · Recording</string>
+    <string name="notif_paused_title">TrailVault · Paused</string>
+
+    <!-- Privacy -->
+    <string name="privacy_offline_badge">100% Offline · Zero INTERNET permission</string>
+    <string name="developer_name">Md. Rohan Islam</string>
+    <string name="github_repo_url">https://github.com/rohan-rusho/Lightsup</string>
+</resources>

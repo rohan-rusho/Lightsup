@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tv_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Settings"
+            android:textColor="@color/tv_text_primary"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <!-- Appearance -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="APPEARANCE" android:textColor="@color/tv_accent" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.08" />
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.TrailVault.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
+                <TextView android:id="@+id/row_setting_theme" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp" android:text="Theme: Dark" android:textColor="@color/tv_text_primary" android:textSize="15sp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/tv_divider" />
+                <TextView android:id="@+id/row_setting_units" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp" android:text="Units: Metric (km, m, km/h)" android:textColor="@color/tv_text_primary" android:textSize="15sp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/tv_divider" />
+                <TextView android:id="@+id/row_setting_name" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp" android:text="Display Name: Explorer" android:textColor="@color/tv_text_primary" android:textSize="15sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Tracking -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="GPS TRACKING" android:textColor="@color/tv_accent" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.08" />
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.TrailVault.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
+                <TextView android:id="@+id/row_setting_mode" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp" android:text="Tracking Mode: High Accuracy" android:textColor="@color/tv_text_primary" android:textSize="15sp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/tv_divider" />
+                <TextView android:id="@+id/row_setting_interval" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp" android:text="GPS Interval: 2 seconds" android:textColor="@color/tv_text_primary" android:textSize="15sp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/tv_divider" />
+                <TextView android:id="@+id/row_setting_distance" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp" android:text="Min Distance: 3 m" android:textColor="@color/tv_text_primary" android:textSize="15sp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/tv_divider" />
+                <TextView android:id="@+id/row_setting_accuracy" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp" android:text="Accuracy Threshold: 25 m" android:textColor="@color/tv_text_primary" android:textSize="15sp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/tv_divider" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switch_auto_stop"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Automatic stop detection"
+                    android:textColor="@color/tv_text_primary" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switch_notif_stats"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Live stats in notification"
+                    android:textColor="@color/tv_text_primary" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Data & Backup -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="DATA &amp; BACKUP" android:textColor="@color/tv_accent" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.08" />
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.TrailVault.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
+                <TextView android:id="@+id/tv_storage_usage" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="8dp" android:text="Local storage: Calculating…" android:textColor="@color/tv_text_secondary" android:textSize="13sp" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal">
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_backup_zip"
+                        style="@style/Widget.TrailVault.PillButton"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:text="Backup ZIP"
+                        app:icon="@drawable/ic_download"
+                        app:iconTint="@color/tv_on_accent" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_restore_zip"
+                        style="@style/Widget.TrailVault.OutlineButton"
+                        android:layout_width="0dp"
+                        android:layout_height="46dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:text="Restore ZIP"
+                        app:icon="@drawable/ic_upload"
+                        app:iconTint="@color/tv_text_primary" />
+                </LinearLayout>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btn_clear_all_data"
+                    style="@style/Widget.TrailVault.OutlineButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="10dp"
+                    android:text="Clear all local data"
+                    android:textColor="@color/tv_danger"
+                    app:strokeColor="@color/tv_danger" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Privacy & About -->
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="18dp" android:text="PRIVACY &amp; ABOUT" android:textColor="@color/tv_accent" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.08" />
+        <com.google.android.material.card.MaterialCardView style="@style/Widget.TrailVault.Card" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="14dp">
+                <TextView android:id="@+id/row_privacy_info" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp" android:text="Privacy, Permissions &amp; Offline Guarantee" android:textColor="@color/tv_text_primary" android:textSize="15sp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/tv_divider" />
+                <TextView android:id="@+id/row_battery_settings" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp" android:text="Battery Optimization Settings" android:textColor="@color/tv_text_primary" android:textSize="15sp" />
+                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="@color/tv_divider" />
+                <TextView android:id="@+id/tv_about_version" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="10dp" android:text="TrailVault v1.0.0 · Md. Rohan Islam" android:textColor="@color/tv_text_secondary" android:textSize="13sp" />
+                <TextView android:id="@+id/tv_about_repo" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingBottom="6dp" android:text="@string/github_repo_url" android:textColor="@color/tv_primary" android:textSize="12sp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>
