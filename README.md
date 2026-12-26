@@ -6,6 +6,18 @@ TrailVault is a privacy-first, offline-first native Android GPS journey recordin
 
 ---
 
+## Download APK
+
+[![Download TrailVault v1.0.0 APK](https://img.shields.io/badge/Download-TrailVault_v1.0.0_APK_(6.6_MB)-246B50?style=for-the-badge&logo=android&logoColor=B8D98A)](https://github.com/rohan-rusho/Lightsup/raw/main/releases/TrailVault-v1.0.0-debug.apk)
+
+- **Direct Download:** [TrailVault-v1.0.0-debug.apk](https://github.com/rohan-rusho/Lightsup/raw/main/releases/TrailVault-v1.0.0-debug.apk) (`6.6 MB`, Android 8.0+ / API 26+)
+- **SHA-256:** `dcb4ad6b84b257221558a0a037c24435f6b0fa51b0f8dc127152e3c4a06d813d`
+- **Signing:** Debug-signed for direct sideload installation. To produce a signed production release, build `assembleRelease` with your own keystore (see [Build Instructions](#build-instructions)).
+
+> **Install note:** Open the downloaded `.apk` on your Android device and allow *Install unknown apps* if prompted. Because this build has zero `INTERNET` permission, all journey data remains exclusively on your device.
+
+---
+
 ## Key Features
 
 - **Offline-First GPS Tracking Engine:** `IDLE → RECORDING → PAUSED → RECORDING → COMPLETED` lifecycle with configurable update intervals (default `2s`), minimum distance (`3m`), accuracy threshold (`25m`), impossible speed-spike guard, EMA elevation smoothing with hysteresis, and automatic stationary stop detection.
